@@ -407,7 +407,8 @@
          7. DEDICATED POST-LOADING VIP EDITOR VIEW (CLEAN & FOCUSED)
          ===================================================================== -->
     <section id="vipEditorView" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-5">
-        <section class="rounded-2xl border border-blue-500/30 bg-gradient-to-br from-[#102849] via-[#0c1728] to-[#090f1a] p-4 sm:p-5 space-y-3">
+        <!-- Painel visual compacto: não altera nem injeta código no jogo -->
+        <section class="rounded-2xl border border-blue-500/30 bg-gradient-to-br from-[#102849] via-[#0c1728] to-[#090f1a] p-4 sm:p-5 space-y-3 shadow-xl">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center"><i class="fa-solid fa-gamepad"></i></div>
                 <div><h2 class="text-base font-black text-white">Matrix Game Panel</h2><p class="text-[11px] text-blue-200/70">Painel demonstrativo • interface azul</p></div>
@@ -416,112 +417,22 @@
             <p id="demoInjectStatus" role="status" aria-live="polite" class="text-center text-xs font-bold text-blue-200">Aguardando ação</p>
             <button type="button" data-action="open-free-fire" class="w-full py-3.5 rounded-xl border border-blue-400/40 bg-[#102849] hover:bg-[#173b63] text-white text-xs font-black tracking-widest">ENTRAR NO FREE FIRE</button>
             <button type="button" data-action="free-panels" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">PAINÉIS GRÁTIS AQUI</button>
-            <p class="text-[10px] leading-relaxed text-slate-400 text-center">O botão INJETAR apenas demonstra os estados visuais do painel. Ele não injeta arquivos nem altera o Free Fire.</p>
+            <p class="text-[10px] leading-relaxed text-slate-400 text-center">Demonstração visual: não injeta arquivos, não altera o jogo e não oferece ESP ou aimbot.</p>
         </section>
-        <!-- a) Top-left Back Arrow Button + Active Key/Time Badge -->
+
+        <!-- Navegação e identificação da key ativa -->
         <div class="flex flex-wrap items-center justify-between gap-3">
             <button id="editorBackBtn" type="button" data-action="back-to-main"
                 class="px-4 py-2.5 rounded-2xl bg-[#121215] hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-black transition flex items-center gap-2.5 shadow-lg cursor-pointer">
                 <i class="fa-solid fa-arrow-left accent-text pointer-events-none"></i>
                 <span class="pointer-events-none">Voltar para Tela Principal</span>
             </button>
-
             <div class="flex items-center gap-2.5 bg-[#121215] border accent-border rounded-2xl px-4 py-2">
-                <span id="editorActivePlanBadge" class="px-2.5 py-0.5 rounded-full accent-soft-bg accent-text text-[10px] font-extrabold uppercase">VIP ATIVO</span>
+                <span id="editorActivePlanBadge" class="px-2.5 py-0.5 rounded-full accent-soft-bg accent-text text-[10px] font-extrabold uppercase">KEY ATIVA</span>
                 <span id="editorActiveKeyLabel" class="text-xs mono-font text-zinc-300 font-bold">KEY</span>
                 <span class="text-zinc-600">|</span>
                 <span id="editorTimerBadge" class="text-xs mono-font font-black accent-text">--:--:--</span>
             </div>
-        </div>
-
-        <!-- b) Section to Upload / Add .json File or Paste JSON -->
-        <div class="bg-[#121215] border border-zinc-800 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xl">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-                        <i class="fa-solid fa-file-code accent-text"></i>
-                        <span>Carregar Código .json</span>
-                    </h2>
-                    <p class="text-xs text-zinc-400 mt-0.5">
-                        Selecione um arquivo <code class="accent-text mono-font">.json</code> do seu aparelho ou cole o conteúdo abaixo.
-                    </p>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2">
-                    <label for="jsonFileUploadInput"
-                        class="px-4 py-2.5 rounded-xl accent-bg text-zinc-950 font-black text-xs uppercase tracking-wider transition flex items-center gap-2 cursor-pointer shadow-md accent-shadow">
-                        <i class="fa-solid fa-upload pointer-events-none"></i>
-                        <span class="pointer-events-none">Adicionar Arquivo .json</span>
-                    </label>
-                    <input id="jsonFileUploadInput" type="file" accept=".json,application/json,text/plain" class="hidden">
-                </div>
-            </div>
-
-            <!-- Drag & Drop / Quick Paste Area -->
-            <div id="jsonDropZone" class="border-2 border-dashed border-zinc-800 hover:border-zinc-700 rounded-2xl p-4 bg-[#09090b] transition space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span class="text-zinc-400"><i class="fa-solid fa-folder-open accent-text mr-1.5"></i>Arquivo atual: <strong id="loadedFileNameLabel" class="text-white mono-font">nenhum_arquivo.json</strong></span>
-                    <button type="button" data-action="load-sample-json" class="text-xs font-bold accent-text hover:underline cursor-pointer">
-                        Carregar Exemplo .json
-                    </button>
-                </div>
-            </div>
-
-            <!-- c) Search Bar with Magnifying Glass (Lupa) -->
-            <div class="bg-[#09090b] border border-zinc-800 rounded-2xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                <div class="relative flex-1">
-                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center accent-text pointer-events-none">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </span>
-                    <input id="rawJsonSearchInput" type="text" placeholder="Pesquisar no código bruto .json (ex: coins, id, name)..."
-                        class="w-full pl-10 pr-3 py-2.5 bg-[#121215] border border-zinc-800 rounded-xl text-white text-xs sm:text-sm font-medium placeholder-zinc-500 focus:outline-none focus:border-blue-400 transition">
-                </div>
-                <div class="flex items-center justify-between sm:justify-end gap-2">
-                    <span id="searchMatchCounter" class="px-3 py-1.5 rounded-xl bg-[#121215] border border-zinc-800 text-[11px] mono-font text-zinc-400">
-                        0 resultados
-                    </span>
-                    <button type="button" data-action="search-raw-json"
-                        class="px-4 py-2.5 rounded-xl accent-bg text-zinc-950 font-black text-xs uppercase tracking-wider transition flex items-center gap-1.5 shrink-0 cursor-pointer">
-                        <i class="fa-solid fa-magnifying-glass pointer-events-none"></i>
-                        <span class="pointer-events-none">Buscar</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- d) Raw JSON Code Editor Textarea Below -->
-            <div class="space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <label for="rawJsonCodeEditor" class="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
-                            <i class="fa-solid fa-code accent-text"></i>
-                            <span>Código Bruto .json</span>
-                        </label>
-                        <span id="editorPlanLimitBadge" class="px-2.5 py-0.5 rounded-full accent-soft-bg border accent-border accent-text text-[10px] font-extrabold tracking-wide">
-                            1D: Máx 10.000 Coins | Até linha Coin
-                        </span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" data-action="format-raw-json"
-                            class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold transition cursor-pointer">
-                            Formatar JSON
-                        </button>
-                        <button type="button" data-action="copy-raw-json"
-                            class="px-3 py-1.5 rounded-xl accent-soft-bg border accent-border accent-text text-xs font-bold transition cursor-pointer">
-                            Copiar JSON
-                        </button>
-                    </div>
-                </div>
-
-                <textarea id="rawJsonCodeEditor" rows="15" spellcheck="false"
-                    placeholder='Cole aqui seu código .json ou clique em "Adicionar Arquivo .json" acima...'
-                    class="w-full p-4 bg-[#09090b] border border-zinc-800 rounded-2xl text-emerald-400 mono-font text-xs leading-relaxed focus:outline-none focus:border-blue-400"></textarea>
-            </div>
-
-            <button type="button" data-action="download-raw-json"
-                class="w-full py-3.5 px-6 rounded-2xl accent-bg text-zinc-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg accent-shadow transition flex items-center justify-center gap-2 cursor-pointer">
-                <i class="fa-solid fa-download pointer-events-none"></i>
-                <span class="pointer-events-none">Baixar Arquivo .json Modificado</span>
-            </button>
         </div>
     </section>
 
@@ -910,7 +821,7 @@
                 return {
                     code: DEFAULT_ALWAYS_ACTIVE_KEY_CODE,
                     plan: "3D",
-                    label: "VIP 3 Dias",
+                    label: "VIP 3 Dias (Sempre Ativa)",
                     durationHours: 72,
                     active: true,
                     createdAt: 1700000000000,
@@ -934,7 +845,7 @@
                         ...existing,
                         code: DEFAULT_ALWAYS_ACTIVE_KEY_CODE,
                         plan: "3D",
-                        label: existing.label || "VIP 3 Dias",
+                        label: existing.label || "VIP 3 Dias (Sempre Ativa)",
                         durationHours: 72,
                         expiresAt: null,
                         active: !existing.revoked && !existing.deleted
@@ -953,9 +864,9 @@
                 },
                 maintenance: false,
                 accent: {
-                    color: "#1687ff",
-                    hover: "#55b2ff",
-                    dark: "#0756b8"
+                    color: "#f59e0b",
+                    hover: "#fbbf24",
+                    dark: "#b45309"
                 },
                 isAdminAuthenticated: false,
                 checkout: { plan: "", price: "", code: "" },
@@ -1046,7 +957,7 @@
 
             // Accent Theme Application
             function applyAccentTheme(color, hover, dark, persist) {
-                const c = color || "#1687ff";
+                const c = color || "#f59e0b";
                 const h = hover || c;
                 const d = dark || c;
                 state.accent = { color: c, hover: h, dark: d };
@@ -1287,10 +1198,11 @@
                         clearInterval(interval);
                         setTimeout(() => {
                             setOverlayActive("splashScreen", false);
-                            // Entrada simplificada: login é feito somente pela key na tela principal.
-                            state.username = state.username || "Jogador";
-                            writeStorage(STORAGE_KEYS.USERNAME, state.username);
-                            showMainScreen();
+                            // Sempre solicitar o nickname após a tela de carregamento.
+                            // Se já existir um usuário salvo, apenas preencher o campo.
+                            const usernameInput = document.getElementById("usernameInput");
+                            if (usernameInput) usernameInput.value = state.username || "";
+                            setOverlayActive("nickLoginScreen", true);
                         }, 180);
                     }
                 }, 180);
@@ -1915,89 +1827,6 @@
                         showToast("Cor global atualizada!");
                         break;
 
-                    case "load-sample-json": {
-                        const sample = {
-                            playerProfile: {
-                                coins: 5000,
-                                diamonds: 1200,
-                                nickname: state.username || "JogadorN10",
-                                level: 65,
-                                vipStatus: true
-                            },
-                            inventory: [
-                                { id: "ITEM_101", name: "Camisa 10 Dourada", equipped: true },
-                                { id: "ITEM_205", name: "Coroa Matrix 3D", equipped: true }
-                            ]
-                        };
-                        const formattedSample = JSON.stringify(sample, null, 2);
-                        state.loadedFileName = "exemplo_save_n10.json";
-                        state.baselineRawJson = formattedSample;
-                        document.getElementById("loadedFileNameLabel").textContent = state.loadedFileName;
-                        document.getElementById("rawJsonCodeEditor").value = formattedSample;
-                        showToast("Exemplo .json carregado!");
-                        break;
-                    }
-
-                    case "search-raw-json":
-                        searchInRawJson();
-                        break;
-
-                    case "format-raw-json": {
-                        const editor = document.getElementById("rawJsonCodeEditor");
-                        if (!editor || !editor.value.trim()) return;
-                        try {
-                            const parsed = JSON.parse(editor.value);
-                            const formatted = JSON.stringify(parsed, null, 2);
-                            state.isFormattingJson = true;
-                            if (state.baselineRawJson && state.baselineRawJson.trim()) {
-                                try {
-                                    state.baselineRawJson = JSON.stringify(JSON.parse(state.baselineRawJson), null, 2);
-                                } catch (err) {
-                                    state.baselineRawJson = formatted;
-                                }
-                            } else {
-                                state.baselineRawJson = formatted;
-                            }
-                            editor.value = formatted;
-                            state.isFormattingJson = false;
-                            showToast("JSON formatado!");
-                        } catch (e) {
-                            state.isFormattingJson = false;
-                            showToast("JSON inválido para formatação.", true);
-                        }
-                        break;
-                    }
-
-                    case "copy-raw-json": {
-                        const editor = document.getElementById("rawJsonCodeEditor");
-                        if (!editor.value.trim()) {
-                            showToast("Nada para copiar.", true);
-                            return;
-                        }
-                        if (!validateRawJsonAgainstPlan(editor.value)) return;
-                        copyText(editor.value, "Código .json copiado!");
-                        break;
-                    }
-
-                    case "download-raw-json": {
-                        const editor = document.getElementById("rawJsonCodeEditor");
-                        if (!editor.value.trim()) {
-                            showToast("Carregue ou digite um código .json antes de baixar.", true);
-                            return;
-                        }
-                        if (!validateRawJsonAgainstPlan(editor.value)) return;
-                        const blob = new Blob([editor.value], { type: "application/json;charset=utf-8" });
-                        const url = URL.createObjectURL(blob);
-                        const a = document.createElement("a");
-                        a.href = url;
-                        a.download = state.loadedFileName.endsWith(".json") ? state.loadedFileName : `${state.loadedFileName}.json`;
-                        document.body.appendChild(a);
-                        a.click();
-                        document.body.removeChild(a);
-                        setTimeout(() => URL.revokeObjectURL(url), 1000);
-                        showToast("Arquivo .json baixado!");
-                        break;
-                    }
                 }
             });
 
@@ -2016,13 +1845,6 @@
                 if (e.key === "Enter") {
                     e.preventDefault();
                     handleKeyActivation();
-                }
-            });
-
-            document.getElementById("rawJsonSearchInput")?.addEventListener("keydown", (e) => {
-                if (e.key === "Enter") {
-                    e.preventDefault();
-                    searchInRawJson();
                 }
             });
 
