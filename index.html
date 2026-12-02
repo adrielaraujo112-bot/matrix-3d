@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Matrix 3D VIP & Save</title>
+    <title>Nexus</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -151,9 +151,9 @@
                 PLATAFORMA OFICIAL
             </span>
             <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-2">
-                Matrix 3D <span class="accent-text">VIP &amp; Save</span>
+                Nexus
             </h1>
-            <p class="text-xs text-zinc-400 mb-7">Inicializando módulos de sincronização e leitura .json...</p>
+            <p class="text-xs text-zinc-400 mb-7">Inicializando o painel de jogos...</p>
 
             <div class="w-full flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider mb-2">
                 <span class="accent-text">CARREGANDO</span>
@@ -182,8 +182,8 @@
                 <span class="px-3 py-0.5 rounded-full accent-soft-bg border accent-border accent-text text-[10px] font-extrabold uppercase tracking-widest mb-2">
                     IDENTIFICAÇÃO DE ACESSO
                 </span>
-                <h2 class="text-2xl font-black text-white">Matrix 3D <span class="accent-text">VIP &amp; Save</span></h2>
-                <p class="text-xs text-zinc-400 mt-1">Digite seu nickname para liberar o painel principal.</p>
+                <h2 class="text-2xl font-black text-white">Nexus</h2>
+                <p class="text-xs text-zinc-400 mt-1">Digite seu nickname para acessar o painel.</p>
             </div>
 
             <form id="nickLoginForm" class="space-y-4" novalidate>
@@ -219,7 +219,7 @@
             </div>
             <div>
                 <h3 class="text-xl font-black text-white">Carregando key...</h3>
-                <p class="text-xs text-zinc-400 mt-1">Validando chave VIP e preparando o editor .json...</p>
+                <p class="text-xs text-zinc-400 mt-1">Validando sua key e preparando o painel...</p>
             </div>
             <div class="w-full h-2 bg-[#09090b] rounded-full overflow-hidden border border-zinc-800">
                 <div id="keyLoadingProgressBar" class="h-full w-0 accent-gradient rounded-full transition-all duration-150 ease-out"></div>
@@ -268,7 +268,7 @@
                 </div>
                 <div class="min-w-0">
                     <h1 class="text-sm sm:text-base font-black text-white truncate">
-                        Matrix 3D <span class="accent-text">VIP &amp; Save</span>
+                        Nexus
                     </h1>
                     <div class="flex items-center gap-1.5 text-[11px] text-zinc-400">
                         <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -311,7 +311,7 @@
 
             <h2 class="text-xl sm:text-2xl font-black text-white">Já possui uma Chave VIP?</h2>
             <p class="text-xs sm:text-sm text-zinc-400 mt-1 mb-4">
-                Insira sua Key abaixo para desbloquear o Editor de Save (<code class="accent-text mono-font">.json</code>) e visualizar o código bruto.
+                Insira sua Key abaixo para desbloquear o painel do Free Fire.
             </p>
 
             <div class="flex flex-col sm:flex-row gap-3">
@@ -392,7 +392,7 @@
             <footer class="bg-[#121215] border border-zinc-800/80 rounded-3xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
                 <div class="flex items-center gap-2.5">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                    <span class="text-xs font-extrabold text-white tracking-wide">Matrix 3D VIP &amp; Save</span>
+                    <span class="text-xs font-extrabold text-white tracking-wide">Nexus</span>
                     <span class="text-xs text-zinc-400">• Ativação rápida via Pix</span>
                 </div>
                 <div class="flex items-center gap-4 text-[11px] font-semibold text-zinc-400">
@@ -406,35 +406,30 @@
     <!-- =====================================================================
          7. DEDICATED POST-LOADING VIP EDITOR VIEW (CLEAN & FOCUSED)
          ===================================================================== -->
-    <section id="vipEditorView" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-5">
-        <!-- Painel visual compacto: não altera nem injeta código no jogo -->
-        <section class="rounded-2xl border border-blue-500/30 bg-gradient-to-br from-[#102849] via-[#0c1728] to-[#090f1a] p-4 sm:p-5 space-y-3 shadow-xl">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center"><i class="fa-solid fa-gamepad"></i></div>
-                <div><h2 class="text-base font-black text-white">Matrix Game Panel</h2><p class="text-[11px] text-blue-200/70">Painel demonstrativo • interface azul</p></div>
-            </div>
-            <button type="button" id="demoInjectButton" data-action="demo-inject" class="w-full py-3.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-black tracking-widest">INJETAR</button>
-            <p id="demoInjectStatus" role="status" aria-live="polite" class="text-center text-xs font-bold text-blue-200">Aguardando ação</p>
-            <button type="button" data-action="open-free-fire" class="w-full py-3.5 rounded-xl border border-blue-400/40 bg-[#102849] hover:bg-[#173b63] text-white text-xs font-black tracking-widest">ENTRAR NO FREE FIRE</button>
-            <button type="button" data-action="free-panels" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">PAINÉIS GRÁTIS AQUI</button>
-            <p class="text-[10px] leading-relaxed text-slate-400 text-center">Demonstração visual: não injeta arquivos, não altera o jogo e não oferece ESP ou aimbot.</p>
-        </section>
-
-        <!-- Navegação e identificação da key ativa -->
-        <div class="flex flex-wrap items-center justify-between gap-3">
-            <button id="editorBackBtn" type="button" data-action="back-to-main"
-                class="px-4 py-2.5 rounded-2xl bg-[#121215] hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-black transition flex items-center gap-2.5 shadow-lg cursor-pointer">
-                <i class="fa-solid fa-arrow-left accent-text pointer-events-none"></i>
-                <span class="pointer-events-none">Voltar para Tela Principal</span>
+    <section id="vipEditorView" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+        <!-- Navegação e identificação da key ativa no topo -->
+        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-3">
+            <button id="editorBackBtn" type="button" data-action="back-to-main" class="px-4 py-3 rounded-2xl bg-[#121a28] hover:bg-[#17263b] border border-blue-500/25 text-white text-sm font-black transition flex items-center gap-2.5 shadow-lg cursor-pointer">
+                <i class="fa-solid fa-arrow-left text-blue-300 pointer-events-none"></i><span class="pointer-events-none">Voltar para Tela Principal</span>
             </button>
-            <div class="flex items-center gap-2.5 bg-[#121215] border accent-border rounded-2xl px-4 py-2">
-                <span id="editorActivePlanBadge" class="px-2.5 py-0.5 rounded-full accent-soft-bg accent-text text-[10px] font-extrabold uppercase">KEY ATIVA</span>
-                <span id="editorActiveKeyLabel" class="text-xs mono-font text-zinc-300 font-bold">KEY</span>
-                <span class="text-zinc-600">|</span>
-                <span id="editorTimerBadge" class="text-xs mono-font font-black accent-text">--:--:--</span>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 bg-[#101a29] border border-blue-500/30 rounded-2xl px-4 py-3 shadow-lg">
+                <span id="editorActivePlanBadge" class="px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-300 text-[10px] font-extrabold uppercase">KEY ATIVA</span>
+                <span id="editorActiveKeyLabel" class="text-xs mono-font text-zinc-200 font-bold">KEY</span><span class="text-blue-300/50">|</span>
+                <span id="editorTimerBadge" class="text-xs mono-font font-black text-blue-300">--:--:--</span>
             </div>
         </div>
-    </section>
+        <!-- Painel Matrix para Free Fire -->
+        <section class="rounded-3xl border border-blue-400/40 bg-gradient-to-br from-[#102849] via-[#0c1728] to-[#070d18] p-6 sm:p-8 md:p-10 space-y-5 shadow-[0_20px_65px_rgba(0,90,220,0.18)] min-h-[430px] flex flex-col justify-center">
+            <div class="flex items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-blue-500/20 text-blue-300 flex items-center justify-center text-xl"><i class="fa-solid fa-gamepad"></i></div>
+                <div><h2 class="text-2xl sm:text-3xl font-black text-white">Matrix</h2><p class="text-sm text-blue-200/80">Painel para Free Fire • Nexus</p></div>
+            </div>
+            <button type="button" id="demoInjectButton" data-action="demo-inject" class="w-full py-5 rounded-2xl text-sm bg-blue-500 hover:bg-blue-400 text-white text-xs font-black tracking-widest">INJETAR</button>
+            <p id="demoInjectStatus" role="status" aria-live="polite" class="text-center text-sm font-bold text-blue-200">Aguardando ação</p>
+            <button type="button" data-action="open-free-fire" class="w-full py-5 rounded-2xl text-sm border border-blue-400/40 bg-[#102849] hover:bg-[#173b63] text-white text-xs font-black tracking-widest">ENTRAR NO FREE FIRE</button>
+            <button type="button" data-action="free-panels" class="w-full py-4 rounded-2xl text-sm bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">PAINÉIS GRÁTIS AQUI</button>
+            <p class="text-[10px] leading-relaxed text-slate-400 text-center">Painel visual para Free Fire. Recursos que automatizem partidas ou alterem o jogo não estão incluídos.</p>
+        </section></section>
 
     <!-- =====================================================================
          7B. KEY SECURITY LOCK OVERLAY (UNLOCK CODE FOR ADMIN)
@@ -1657,7 +1652,7 @@
 
                     case "confirm-whatsapp": {
                         const msg = encodeURIComponent(
-                            `Olá! Fiz o Pix de *${state.checkout.price}* referente ao plano *${state.checkout.plan}* no *Matrix 3D VIP & Save*.\nNick: *${state.username || "Jogador"}*\nSegue o comprovante:`
+                            `Olá! Fiz o Pix de *${state.checkout.price}* referente ao plano *${state.checkout.plan}* no *Nexus*.\nNick: *${state.username || "Jogador"}*\nSegue o comprovante:`
                         );
                         window.open(`https://wa.me/${state.settings.whatsapp}?text=${msg}`, "_blank");
                         break;
