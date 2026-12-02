@@ -11,12 +11,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style id="dynamicAccentStyle">
         :root {
-            --accent: #8b5cf6;
-            --accent-hover: #a78bfa;
-            --accent-dark: #6d28d9;
-            --accent-soft: rgba(139, 92, 246, 0.16);
-            --accent-border: rgba(167, 139, 250, 0.38);
-            --accent-glow: rgba(139, 92, 246, 0.28);
+            --accent: #1687ff;
+            --accent-hover: #55b2ff;
+            --accent-dark: #0756b8;
+            --accent-soft: rgba(22, 135, 255, 0.16);
+            --accent-border: rgba(85, 178, 255, 0.38);
+            --accent-glow: rgba(22, 135, 255, 0.28);
         }
 
         * {
@@ -196,7 +196,7 @@
                             <i class="fa-solid fa-user"></i>
                         </span>
                         <input id="usernameInput" type="text" maxlength="24" placeholder="Ex: L7" autocomplete="nickname"
-                            class="w-full pl-11 pr-4 py-3.5 bg-[#09090b] border border-zinc-800 rounded-2xl text-white font-semibold placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition">
+                            class="w-full pl-11 pr-4 py-3.5 bg-[#09090b] border border-zinc-800 rounded-2xl text-white font-semibold placeholder-zinc-600 focus:outline-none focus:border-blue-400 transition">
                     </div>
                 </div>
 
@@ -320,12 +320,12 @@
                         <i class="fa-solid fa-lock"></i>
                     </span>
                     <input id="vipKeyInput" type="text" placeholder="EX: M3D-1D-XXXX-XXXX" autocomplete="off"
-                        class="w-full pl-11 pr-4 py-3.5 bg-[#09090b] border border-zinc-800 rounded-2xl text-white mono-font text-sm font-bold uppercase placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition">
+                        class="w-full pl-11 pr-4 py-3.5 bg-[#09090b] border border-zinc-800 rounded-2xl text-white mono-font text-sm font-bold uppercase placeholder-zinc-600 focus:outline-none focus:border-blue-400 transition">
                 </div>
                 <button id="activateKeyBtn" type="button" data-action="activate-key"
                     class="px-6 py-3.5 rounded-2xl accent-bg text-zinc-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg accent-shadow transition active:scale-[0.99] flex items-center justify-center gap-2 shrink-0 cursor-pointer">
                     <i class="fa-solid fa-bolt pointer-events-none"></i>
-                    <span class="pointer-events-none">ATIVAR KEY VIP</span>
+                    <span class="pointer-events-none">FAZER LOGIN COM KEY</span>
                 </button>
             </div>
 
@@ -337,9 +337,9 @@
             <div class="bg-[#121215] border border-zinc-800 rounded-3xl p-5 sm:p-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                        <span class="text-[11px] font-extrabold accent-text uppercase tracking-widest">CONTAS DISPONÍVEIS</span>
-                        <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Escolha sua Conta</h2>
-                        <p class="text-xs text-zinc-400 mt-1">Escolha a categoria desejada e finalize seu pedido pelo WhatsApp após o Pix.</p>
+                        <span class="text-[11px] font-extrabold accent-text uppercase tracking-widest">COMPRA DE KEYS</span>
+                        <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Escolha sua Key</h2>
+                        <p class="text-xs text-zinc-400 mt-1">Selecione a duração da sua key e solicite pelo Pix.</p>
                     </div>
 
                     <div class="bg-[#09090b] border border-zinc-800 rounded-2xl p-3.5 flex items-center justify-between sm:justify-end gap-3">
@@ -356,106 +356,35 @@
                 </div>
             </div>
 
-            <!-- 4 categorias de contas -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                <!-- Conta Comum -->
-                <div class="bg-[#121215] border border-zinc-800 rounded-3xl p-5 flex flex-col justify-between hover:border-zinc-700 transition">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-extrabold uppercase">CATEGORIA</span>
-                            <i class="fa-solid fa-user accent-text"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-white">Conta Comum</h3>
-                        <p class="text-xs text-zinc-400 mt-1">Categoria Comum do Matrix 3D.</p>
-                        <div class="my-5 flex items-baseline gap-1.5">
-                            <span class="text-3xl font-black accent-text">R$ 1,50</span>
-                        </div>
-                        <ul class="space-y-2.5 text-xs text-zinc-300 mb-6">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Categoria Comum</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Pedido pelo WhatsApp</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Atendimento para confirmação</li>
-                        </ul>
-                    </div>
-                    <button type="button" data-action="buy-plan" data-plan="Conta Comum" data-price="R$ 1,50" data-code="COMUM"
-                        class="w-full py-3.5 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-white font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-cart-shopping pointer-events-none"></i>
-                        <span class="pointer-events-none">COMPRAR CONTA</span>
-                    </button>
+            <!-- Catálogo de keys Matrix -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <div class="bg-[#101a29] border border-blue-500/25 rounded-2xl p-4 flex flex-col justify-between">
+                    <div><span class="text-[10px] font-black uppercase tracking-widest text-blue-300">24 HORAS</span><h3 class="text-lg font-black text-white mt-1">Key de 1 dia</h3><p class="text-xs text-slate-400 mt-1">Acesso por 1 dia.</p><div class="text-2xl font-black text-blue-300 mt-4">R$ 3,00</div></div>
+                    <button type="button" data-action="buy-plan" data-plan="Key de 1 dia" data-price="R$ 3,00" data-code="1D" class="mt-4 w-full py-3 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-black tracking-wider">COMPRAR KEY</button>
                 </div>
-
-                <!-- Conta Épica -->
-                <div class="bg-[#121215] border border-zinc-800 rounded-3xl p-5 flex flex-col justify-between hover:border-zinc-700 transition">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-300 text-[10px] font-extrabold uppercase">CATEGORIA</span>
-                            <i class="fa-solid fa-gem text-sky-300"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-white">Conta Épica</h3>
-                        <p class="text-xs text-zinc-400 mt-1">Categoria Épica do Matrix 3D.</p>
-                        <div class="my-5 flex items-baseline gap-1.5">
-                            <span class="text-3xl font-black accent-text">R$ 2,50</span>
-                        </div>
-                        <ul class="space-y-2.5 text-xs text-zinc-300 mb-6">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Categoria Épica</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Pedido pelo WhatsApp</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Atendimento para confirmação</li>
-                        </ul>
-                    </div>
-                    <button type="button" data-action="buy-plan" data-plan="Conta Épica" data-price="R$ 2,50" data-code="EPICA"
-                        class="w-full py-3.5 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-white font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-cart-shopping pointer-events-none"></i>
-                        <span class="pointer-events-none">COMPRAR CONTA</span>
-                    </button>
+                <div class="bg-[#101a29] border border-blue-500/25 rounded-2xl p-4 flex flex-col justify-between">
+                    <div><span class="text-[10px] font-black uppercase tracking-widest text-blue-300">48 HORAS</span><h3 class="text-lg font-black text-white mt-1">Key de 2 dias</h3><p class="text-xs text-slate-400 mt-1">Acesso por 2 dias.</p><div class="text-2xl font-black text-blue-300 mt-4">R$ 5,00</div></div>
+                    <button type="button" data-action="buy-plan" data-plan="Key de 2 dias" data-price="R$ 5,00" data-code="2D" class="mt-4 w-full py-3 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-black tracking-wider">COMPRAR KEY</button>
                 </div>
-
-                <!-- Conta Rara -->
-                <div class="bg-[#121215] border border-zinc-800 rounded-3xl p-5 flex flex-col justify-between hover:border-zinc-700 transition">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="px-3 py-1 rounded-full bg-fuchsia-500/10 text-fuchsia-300 text-[10px] font-extrabold uppercase">CATEGORIA</span>
-                            <i class="fa-solid fa-star text-fuchsia-300"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-white">Conta Rara</h3>
-                        <p class="text-xs text-zinc-400 mt-1">Categoria Rara do Matrix 3D.</p>
-                        <div class="my-5 flex items-baseline gap-1.5">
-                            <span class="text-3xl font-black accent-text">R$ 4,50</span>
-                        </div>
-                        <ul class="space-y-2.5 text-xs text-zinc-300 mb-6">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Categoria Rara</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Pedido pelo WhatsApp</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Atendimento para confirmação</li>
-                        </ul>
-                    </div>
-                    <button type="button" data-action="buy-plan" data-plan="Conta Rara" data-price="R$ 4,50" data-code="RARA"
-                        class="w-full py-3.5 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-white font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-cart-shopping pointer-events-none"></i>
-                        <span class="pointer-events-none">COMPRAR CONTA</span>
-                    </button>
+                <div class="bg-[#101a29] border border-blue-500/25 rounded-2xl p-4 flex flex-col justify-between">
+                    <div><span class="text-[10px] font-black uppercase tracking-widest text-blue-300">72 HORAS</span><h3 class="text-lg font-black text-white mt-1">Key de 3 dias</h3><p class="text-xs text-slate-400 mt-1">Acesso por 3 dias.</p><div class="text-2xl font-black text-blue-300 mt-4">R$ 7,00</div></div>
+                    <button type="button" data-action="buy-plan" data-plan="Key de 3 dias" data-price="R$ 7,00" data-code="3D" class="mt-4 w-full py-3 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-black tracking-wider">COMPRAR KEY</button>
                 </div>
-
-                <!-- Conta Lendária -->
-                <div class="bg-[#121215] border accent-border rounded-3xl p-5 flex flex-col justify-between shadow-xl accent-shadow">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="px-3 py-1 rounded-full accent-soft-bg accent-text text-[10px] font-extrabold uppercase">CATEGORIA PREMIUM</span>
-                            <i class="fa-solid fa-crown accent-text"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-white">Conta Lendária</h3>
-                        <p class="text-xs text-zinc-400 mt-1">Categoria Lendária do Matrix 3D.</p>
-                        <div class="my-5 flex items-baseline gap-1.5">
-                            <span class="text-3xl font-black accent-text">R$ 5,50</span>
-                        </div>
-                        <ul class="space-y-2.5 text-xs text-zinc-300 mb-6">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Categoria Lendária</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Pedido pelo WhatsApp</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Atendimento para confirmação</li>
-                        </ul>
-                    </div>
-                    <button type="button" data-action="buy-plan" data-plan="Conta Lendária" data-price="R$ 5,50" data-code="LENDARIA"
-                        class="w-full py-3.5 rounded-2xl accent-bg text-zinc-950 font-black text-xs uppercase tracking-wider shadow-lg accent-shadow transition flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-cart-shopping pointer-events-none"></i>
-                        <span class="pointer-events-none">COMPRAR CONTA</span>
-                    </button>
+                <div class="bg-[#101a29] border border-blue-500/25 rounded-2xl p-4 flex flex-col justify-between">
+                    <div><span class="text-[10px] font-black uppercase tracking-widest text-blue-300">7 DIAS</span><h3 class="text-lg font-black text-white mt-1">Key de 7 dias</h3><p class="text-xs text-slate-400 mt-1">Acesso por uma semana.</p><div class="text-2xl font-black text-blue-300 mt-4">R$ 15,50</div></div>
+                    <button type="button" data-action="buy-plan" data-plan="Key de 7 dias" data-price="R$ 15,50" data-code="7D" class="mt-4 w-full py-3 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-black tracking-wider">COMPRAR KEY</button>
+                </div>
+                <div class="bg-[#101a29] border border-blue-500/25 rounded-2xl p-4 flex flex-col justify-between">
+                    <div><span class="text-[10px] font-black uppercase tracking-widest text-blue-300">15 DIAS</span><h3 class="text-lg font-black text-white mt-1">Key de 15 dias</h3><p class="text-xs text-slate-400 mt-1">Acesso por 15 dias.</p><div class="text-2xl font-black text-blue-300 mt-4">R$ 19,90</div></div>
+                    <button type="button" data-action="buy-plan" data-plan="Key de 15 dias" data-price="R$ 19,90" data-code="15D" class="mt-4 w-full py-3 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-black tracking-wider">COMPRAR KEY</button>
+                </div>
+                <div class="bg-[#101a29] border border-blue-500/25 rounded-2xl p-4 flex flex-col justify-between">
+                    <div><span class="text-[10px] font-black uppercase tracking-widest text-blue-300">30 DIAS</span><h3 class="text-lg font-black text-white mt-1">Key de 30 dias</h3><p class="text-xs text-slate-400 mt-1">Acesso por 30 dias.</p><div class="text-2xl font-black text-blue-300 mt-4">R$ 38,75</div></div>
+                    <button type="button" data-action="buy-plan" data-plan="Key de 30 dias" data-price="R$ 38,75" data-code="30D" class="mt-4 w-full py-3 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-black tracking-wider">COMPRAR KEY</button>
+                </div>
+                <div class="bg-gradient-to-br from-[#102849] to-[#101a29] border border-blue-400/40 rounded-2xl p-4 flex flex-col justify-between sm:col-span-2 lg:col-span-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3"><div><span class="text-[10px] font-black uppercase tracking-widest text-blue-200">ACESSO SEM EXPIRAÇÃO</span><h3 class="text-lg font-black text-white mt-1">Key permanente</h3><p class="text-xs text-slate-300 mt-1">Acesso permanente ao painel.</p></div><div class="text-3xl font-black text-blue-200">R$ 57,90</div></div>
+                    <button type="button" data-action="buy-plan" data-plan="Key permanente" data-price="R$ 57,90" data-code="PERM" class="mt-4 w-full py-3 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-black tracking-wider">COMPRAR KEY PERMANENTE</button>
                 </div>
             </div>
 
@@ -478,6 +407,17 @@
          7. DEDICATED POST-LOADING VIP EDITOR VIEW (CLEAN & FOCUSED)
          ===================================================================== -->
     <section id="vipEditorView" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-5">
+        <section class="rounded-2xl border border-blue-500/30 bg-gradient-to-br from-[#102849] via-[#0c1728] to-[#090f1a] p-4 sm:p-5 space-y-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center"><i class="fa-solid fa-gamepad"></i></div>
+                <div><h2 class="text-base font-black text-white">Matrix Game Panel</h2><p class="text-[11px] text-blue-200/70">Painel demonstrativo • interface azul</p></div>
+            </div>
+            <button type="button" id="demoInjectButton" data-action="demo-inject" class="w-full py-3.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-black tracking-widest">INJETAR</button>
+            <p id="demoInjectStatus" role="status" aria-live="polite" class="text-center text-xs font-bold text-blue-200">Aguardando ação</p>
+            <button type="button" data-action="open-free-fire" class="w-full py-3.5 rounded-xl border border-blue-400/40 bg-[#102849] hover:bg-[#173b63] text-white text-xs font-black tracking-widest">ENTRAR NO FREE FIRE</button>
+            <button type="button" data-action="free-panels" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">PAINÉIS GRÁTIS AQUI</button>
+            <p class="text-[10px] leading-relaxed text-slate-400 text-center">O botão INJETAR apenas demonstra os estados visuais do painel. Ele não injeta arquivos nem altera o Free Fire.</p>
+        </section>
         <!-- a) Top-left Back Arrow Button + Active Key/Time Badge -->
         <div class="flex flex-wrap items-center justify-between gap-3">
             <button id="editorBackBtn" type="button" data-action="back-to-main"
@@ -534,7 +474,7 @@
                         <i class="fa-solid fa-magnifying-glass"></i>
                     </span>
                     <input id="rawJsonSearchInput" type="text" placeholder="Pesquisar no código bruto .json (ex: coins, id, name)..."
-                        class="w-full pl-10 pr-3 py-2.5 bg-[#121215] border border-zinc-800 rounded-xl text-white text-xs sm:text-sm font-medium placeholder-zinc-500 focus:outline-none focus:border-amber-500 transition">
+                        class="w-full pl-10 pr-3 py-2.5 bg-[#121215] border border-zinc-800 rounded-xl text-white text-xs sm:text-sm font-medium placeholder-zinc-500 focus:outline-none focus:border-blue-400 transition">
                 </div>
                 <div class="flex items-center justify-between sm:justify-end gap-2">
                     <span id="searchMatchCounter" class="px-3 py-1.5 rounded-xl bg-[#121215] border border-zinc-800 text-[11px] mono-font text-zinc-400">
@@ -574,7 +514,7 @@
 
                 <textarea id="rawJsonCodeEditor" rows="15" spellcheck="false"
                     placeholder='Cole aqui seu código .json ou clique em "Adicionar Arquivo .json" acima...'
-                    class="w-full p-4 bg-[#09090b] border border-zinc-800 rounded-2xl text-emerald-400 mono-font text-xs leading-relaxed focus:outline-none focus:border-amber-500"></textarea>
+                    class="w-full p-4 bg-[#09090b] border border-zinc-800 rounded-2xl text-emerald-400 mono-font text-xs leading-relaxed focus:outline-none focus:border-blue-400"></textarea>
             </div>
 
             <button type="button" data-action="download-raw-json"
@@ -613,7 +553,7 @@
                     <span class="block text-[10px] font-extrabold text-amber-400 uppercase tracking-wider mb-1.5">
                         Código de Desbloqueio (Envie ao ADM):
                     </span>
-                    <div class="flex items-center justify-between gap-2 bg-[#121215] p-3 rounded-xl border border-amber-500/30">
+                    <div class="flex items-center justify-between gap-2 bg-[#121215] p-3 rounded-xl border border-blue-400/30">
                         <code id="generatedUnlockCodeDisplay" class="text-sm sm:text-base font-black text-amber-400 mono-font tracking-wider">UNLK-0000-0000</code>
                         <button type="button" data-action="copy-unlock-code"
                             class="px-3 py-1.5 rounded-lg accent-bg text-zinc-950 font-black text-xs uppercase cursor-pointer">
@@ -699,7 +639,7 @@
 
             <form id="adminAuthForm" class="space-y-3" novalidate>
                 <input id="adminPasswordInput" type="password" placeholder="Senha ADM..."
-                    class="w-full px-4 py-3 bg-[#09090b] border border-zinc-800 rounded-2xl text-white text-sm font-bold focus:outline-none focus:border-amber-500">
+                    class="w-full px-4 py-3 bg-[#09090b] border border-zinc-800 rounded-2xl text-white text-sm font-bold focus:outline-none focus:border-blue-400">
 
                 <div id="adminAuthError" class="hidden text-xs font-bold text-red-400">
                     Senha incorreta! Tente novamente.
@@ -802,11 +742,14 @@
                             Duração do Plano
                         </label>
                         <select id="adminKeyDurationSelect"
-                            class="w-full min-h-[44px] px-4 py-2.5 bg-[#121622] border border-zinc-800 rounded-xl text-white text-xs sm:text-sm font-bold focus:outline-none focus:border-amber-500 transition">
-                            <option value="1D">1 Dia (24 Horas)</option>
-                            <option value="2D">2 Dias (48 Horas)</option>
-                            <option value="3D">3 Dias (72 Horas)</option>
-                            <option value="PERM">Permanente (Vitalício)</option>
+                            class="w-full min-h-[44px] px-4 py-2.5 bg-[#121622] border border-zinc-800 rounded-xl text-white text-xs sm:text-sm font-bold focus:outline-none focus:border-blue-400 transition">
+                            <option value="1D">1 Dia (R$ 3,00)</option>
+                            <option value="2D">2 Dias (R$ 5,00)</option>
+                            <option value="3D">3 Dias (R$ 7,00)</option>
+                            <option value="7D">7 Dias (R$ 15,50)</option>
+                            <option value="15D">15 Dias (R$ 19,90)</option>
+                            <option value="30D">30 Dias (R$ 38,75)</option>
+                            <option value="PERM">Permanente (R$ 57,90)</option>
                         </select>
                     </div>
 
@@ -815,7 +758,7 @@
                             Código Personalizado (Opcional)
                         </label>
                         <input id="adminCustomKeyInput" type="text" placeholder="Ex: M3D-VIP-2026"
-                            class="w-full min-h-[44px] px-4 py-2.5 bg-[#121622] border border-zinc-800 rounded-xl text-white mono-font text-xs sm:text-sm font-bold uppercase placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition">
+                            class="w-full min-h-[44px] px-4 py-2.5 bg-[#121622] border border-zinc-800 rounded-xl text-white mono-font text-xs sm:text-sm font-bold uppercase placeholder-zinc-600 focus:outline-none focus:border-blue-400 transition">
                     </div>
 
                     <div class="sm:col-span-3">
@@ -848,7 +791,7 @@
                         <div class="space-y-2">
                             <label for="adminPixInput" class="block text-[11px] font-bold text-zinc-400 uppercase tracking-wider">Chave Pix Oficial da Loja</label>
                             <div class="flex gap-2">
-                                <input id="adminPixInput" type="text" class="flex-1 min-w-0 min-h-[42px] px-3.5 py-2 bg-[#121622] border border-zinc-800 rounded-xl text-white mono-font text-xs font-bold focus:outline-none focus:border-amber-500">
+                                <input id="adminPixInput" type="text" class="flex-1 min-w-0 min-h-[42px] px-3.5 py-2 bg-[#121622] border border-zinc-800 rounded-xl text-white mono-font text-xs font-bold focus:outline-none focus:border-blue-400">
                                 <button type="button" data-action="save-pix-setting"
                                     class="min-h-[42px] px-4 py-2 rounded-xl accent-bg text-zinc-950 font-black text-xs uppercase tracking-wider shrink-0 cursor-pointer">
                                     Salvar
@@ -876,8 +819,8 @@
 
                     <div class="space-y-3">
                         <div class="grid grid-cols-5 gap-2.5">
-                            <button type="button" data-action="set-accent" data-color="#8b5cf6" data-hover="#a78bfa" data-dark="#6d28d9"
-                                class="h-11 rounded-xl bg-[#8b5cf6] border-2 border-white/25 hover:scale-105 transition cursor-pointer" title="Ouro N10"></button>
+                            <button type="button" data-action="set-accent" data-color="#1687ff" data-hover="#55b2ff" data-dark="#0756b8"
+                                class="h-11 rounded-xl bg-[#1687ff] border-2 border-white/25 hover:scale-105 transition cursor-pointer" title="Ouro N10"></button>
                             <button type="button" data-action="set-accent" data-color="#10b981" data-hover="#34d399" data-dark="#047857"
                                 class="h-11 rounded-xl bg-[#10b981] border-2 border-white/25 hover:scale-105 transition cursor-pointer" title="Esmeralda"></button>
                             <button type="button" data-action="set-accent" data-color="#3b82f6" data-hover="#60a5fa" data-dark="#1d4ed8"
@@ -885,7 +828,7 @@
                             <button type="button" data-action="set-accent" data-color="#ef4444" data-hover="#f87171" data-dark="#b91c1c"
                                 class="h-11 rounded-xl bg-[#ef4444] border-2 border-white/25 hover:scale-105 transition cursor-pointer" title="Vermelho"></button>
                             <label class="h-11 rounded-xl bg-[#121622] border border-zinc-700 hover:border-zinc-500 flex items-center justify-center cursor-pointer" title="Escolher Cor Livre">
-                                <input id="customAccentPicker" type="color" value="#8b5cf6" class="w-6 h-6 bg-transparent border-0 cursor-pointer">
+                                <input id="customAccentPicker" type="color" value="#1687ff" class="w-6 h-6 bg-transparent border-0 cursor-pointer">
                             </label>
                         </div>
                         <p class="text-[11px] text-zinc-500">Toque em uma paleta acima ou escolha uma cor personalizada no seletor.</p>
@@ -904,7 +847,7 @@
                     <!-- Quick Unlock by Unlock Code -->
                     <div class="flex items-center gap-2">
                         <input id="adminUnlockCodeInput" type="text" placeholder="Código UNLK-XXXX..."
-                            class="min-h-[38px] px-3 py-1.5 bg-[#121622] border border-zinc-800 rounded-xl text-white mono-font text-xs font-bold uppercase placeholder-zinc-600 focus:outline-none focus:border-amber-500">
+                            class="min-h-[38px] px-3 py-1.5 bg-[#121622] border border-zinc-800 rounded-xl text-white mono-font text-xs font-bold uppercase placeholder-zinc-600 focus:outline-none focus:border-blue-400">
                         <button type="button" data-action="unlock-by-code"
                             class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-[11px] uppercase tracking-wider shrink-0 cursor-pointer">
                             Desbloquear Código
@@ -967,7 +910,7 @@
                 return {
                     code: DEFAULT_ALWAYS_ACTIVE_KEY_CODE,
                     plan: "3D",
-                    label: "VIP 3 Dias (Sempre Ativa)",
+                    label: "VIP 3 Dias",
                     durationHours: 72,
                     active: true,
                     createdAt: 1700000000000,
@@ -991,7 +934,7 @@
                         ...existing,
                         code: DEFAULT_ALWAYS_ACTIVE_KEY_CODE,
                         plan: "3D",
-                        label: existing.label || "VIP 3 Dias (Sempre Ativa)",
+                        label: existing.label || "VIP 3 Dias",
                         durationHours: 72,
                         expiresAt: null,
                         active: !existing.revoked && !existing.deleted
@@ -1010,9 +953,9 @@
                 },
                 maintenance: false,
                 accent: {
-                    color: "#f59e0b",
-                    hover: "#fbbf24",
-                    dark: "#b45309"
+                    color: "#1687ff",
+                    hover: "#55b2ff",
+                    dark: "#0756b8"
                 },
                 isAdminAuthenticated: false,
                 checkout: { plan: "", price: "", code: "" },
@@ -1103,7 +1046,7 @@
 
             // Accent Theme Application
             function applyAccentTheme(color, hover, dark, persist) {
-                const c = color || "#f59e0b";
+                const c = color || "#1687ff";
                 const h = hover || c;
                 const d = dark || c;
                 state.accent = { color: c, hover: h, dark: d };
@@ -1344,11 +1287,10 @@
                         clearInterval(interval);
                         setTimeout(() => {
                             setOverlayActive("splashScreen", false);
-                            // Sempre solicitar o nickname após a tela de carregamento.
-                            // Se já existir um usuário salvo, apenas preencher o campo.
-                            const usernameInput = document.getElementById("usernameInput");
-                            if (usernameInput) usernameInput.value = state.username || "";
-                            setOverlayActive("nickLoginScreen", true);
+                            // Entrada simplificada: login é feito somente pela key na tela principal.
+                            state.username = state.username || "Jogador";
+                            writeStorage(STORAGE_KEYS.USERNAME, state.username);
+                            showMainScreen();
                         }, 180);
                     }
                 }, 180);
@@ -1633,20 +1575,21 @@
 
             // Admin Keys Management
             function getPlanLabel(code) {
-                if (code === "1D") return "VIP 1 Dia";
-                if (code === "2D") return "VIP 2 Dias";
-                if (code === "3D") return "VIP 3 Dias";
-                return "VIP Permanente";
+                const labels = { "1D": "Key 1 Dia", "2D": "Key 2 Dias", "3D": "Key 3 Dias", "7D": "Key 7 Dias", "15D": "Key 15 Dias", "30D": "Key 30 Dias", "PERM": "Key Permanente" };
+                return labels[code] || "Key Permanente";
             }
 
             function getPlanDurationMs(code) {
-                if (code === "1D") return 24 * 60 * 60 * 1000;
-                if (code === "2D") return 48 * 60 * 60 * 1000;
-                if (code === "3D") return 72 * 60 * 60 * 1000;
-                return 0;
+                const days = { "1D": 1, "2D": 2, "3D": 3, "7D": 7, "15D": 15, "30D": 30 };
+                return days[code] ? days[code] * 24 * 60 * 60 * 1000 : 0;
             }
 
             function generateVipKey() {
+                const currentKeys = state.keys.filter(k => !k.deleted);
+                if (currentKeys.length >= 500) {
+                    showToast("Limite de 500 keys atingido.", true);
+                    return;
+                }
                 const durSelect = document.getElementById("adminKeyDurationSelect");
                 const customInput = document.getElementById("adminCustomKeyInput");
                 const plan = durSelect ? durSelect.value : "1D";
@@ -1758,6 +1701,26 @@
                         showMainScreen();
                         break;
 
+                    case "demo-inject": {
+                        const status = document.getElementById("demoInjectStatus");
+                        const button = document.getElementById("demoInjectButton");
+                        if (status) status.textContent = "INJETANDO...";
+                        if (button) { button.disabled = true; button.textContent = "AGUARDE..."; }
+                        setTimeout(() => {
+                            if (status) status.textContent = "DEMONSTRAÇÃO CONCLUÍDA — NENHUMA ALTERAÇÃO NO JOGO";
+                            if (button) { button.disabled = false; button.textContent = "INJETAR"; }
+                        }, 1400);
+                        break;
+                    }
+
+                    case "open-free-fire":
+                        window.location.href = "intent://#Intent;package=com.dts.freefireth;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.dts.freefireth;end";
+                        break;
+
+                    case "free-panels":
+                        showToast("O link dos painéis gratuitos ainda não foi configurado.", true);
+                        break;
+
                     case "copy-pix":
                         copyText(state.settings.pixKey, `Chave Pix ${state.settings.pixKey} copiada!`);
                         break;
@@ -1782,7 +1745,7 @@
 
                     case "confirm-whatsapp": {
                         const msg = encodeURIComponent(
-                            `Olá! Fiz a compra da *${state.checkout.plan}* no valor de *${state.checkout.price}* pelo *Matrix 3D VIP & Save*.\nNick: *${state.username || "Jogador"}*\nEstou enviando o comprovante do Pix para confirmação.`
+                            `Olá! Fiz o Pix de *${state.checkout.price}* referente ao plano *${state.checkout.plan}* no *Matrix 3D VIP & Save*.\nNick: *${state.username || "Jogador"}*\nSegue o comprovante:`
                         );
                         window.open(`https://wa.me/${state.settings.whatsapp}?text=${msg}`, "_blank");
                         break;
